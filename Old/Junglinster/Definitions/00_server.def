@@ -6,4 +6,4 @@ else
   MainInstance=https://junglinster.homelinux.org
 fi
 
-MainAPIToken="REMOVED"
+MainAPIToken="XXX"
