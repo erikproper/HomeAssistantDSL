@@ -1,0 +1,11 @@
+### This file was automatically generated. Don't edit it!
+platform: rest
+resource: https://junglinster.homelinux.org/api/states/sensor.physical_vienna_terrace_netatmo_windmeter_wind_direction
+name: social/terrace/wind_direction
+value_template: "{{ value_json.state }}"
+unique_id: sensor.social_terrace_wind_direction
+icon: mdi:compass-outline
+scan_interval: 60
+headers:
+  authorization: Bearer REMOVED
+  content-type: "application/json"

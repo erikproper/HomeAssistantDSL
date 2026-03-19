@@ -1,0 +1,14 @@
+### This file was automatically generated. Don't edit it!
+platform: rest
+resource: https://junglinster.homelinux.org/api/states/sensor.physical_vienna_terrace_netatmo_outdoor_temperature
+name: physical/terrace/netatmo_outdoor/temperature
+value_template: "{{ value_json.state }}"
+unique_id: sensor.physical_terrace_netatmo_outdoor_temperature
+unit_of_measurement: "°C"
+device_class: temperature
+state_class: measurement
+icon: mdi:thermometer
+scan_interval: 60
+headers:
+  authorization: Bearer REMOVED
+  content-type: "application/json"

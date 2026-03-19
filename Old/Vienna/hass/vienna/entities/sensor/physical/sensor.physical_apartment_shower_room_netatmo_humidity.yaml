@@ -1,0 +1,13 @@
+### This file was automatically generated. Don't edit it!
+platform: rest
+resource: https://junglinster.homelinux.org/api/states/sensor.physical_vienna_shower_room_netatmo_humidity
+name: physical/apartment/shower_room/netatmo/humidity
+value_template: "{{ value_json.state }}"
+unique_id: sensor.physical_apartment_shower_room_netatmo_humidity
+unit_of_measurement: "%"
+state_class: measurement
+icon: mdi:water-percent
+scan_interval: 60
+headers:
+  authorization: Bearer REMOVED
+  content-type: "application/json"

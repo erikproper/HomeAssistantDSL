@@ -1,0 +1,3 @@
+bridge rest junglinster $JunglinsterInstance/api/states "Bearer REMOVED"
+main vienna
+
