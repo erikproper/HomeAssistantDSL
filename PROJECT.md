@@ -757,3 +757,12 @@ https://dev.netatmo.com/apidocumentation/webhooks
     deployed): remove the old Aqara (0x00158d00033ddfb3) from Zigbee2MQTT; and
     sensor.social_house_upward_hallway_second_floor_pressure (the Tuya has no pressure) still sits
     in main's registry as unavailable -- the deploy's repair didn't remove it.
+
+65. (Erik, 2026-11-29) Junglinster's kitchen workplace dimmer, the Shenzhen Homa HLC821-Z-SC
+    (0x00124b0019e7af0c, Zigbee2MQTT house/kitchen/workplace/dimmer), has a broken radio: offline,
+    commands time out, it won't pair again (the living room's one failed the same way). Replace it
+    with a SONOFF MINI-ZBDIM, as in the living room's dining area; neutral and load are fine.
+    A swap: pair, rename in Zigbee2MQTT, change the Physical.def hardware lines (keep the frozen
+    `as unique_id`s), add update.update if it offers firmware, set its power-on behaviour to "on"
+    (the light is powered by the Z-Wave relay garage/fuse_box/zwave/058 channel 2, Logical.def
+    "switched by"), then remove the HLC821 from Zigbee2MQTT.
