@@ -765,5 +765,6 @@ https://dev.netatmo.com/apidocumentation/webhooks
     too. Its firmware (1.0.2) doesn't support power-on behaviour (UNSUPPORTED_ATTRIBUTE). If it
     drops out again: replace it with a SONOFF MINI-ZBDIM, as in the dining area (neutral and load
     fine), or, since the light hangs on a cable with a male/female plug, a Zigbee plug-in unit
-    between them (a dimmer plug, to keep the dimming); either way swap the Physical.def hardware
+    between them (a dimmer plug, to keep the dimming: the light has a phase-dimmable LED driver,
+    so trailing edge, e.g. EcoDim ECO-DIM.06-ZGB, which Zigbee2MQTT supports); either way swap the Physical.def hardware
     lines and keep the frozen `as unique_id`s.
