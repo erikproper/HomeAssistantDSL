@@ -764,4 +764,6 @@ https://dev.netatmo.com/apidocumentation/webhooks
     Erik re-paired it on 2026-11-29 (power off, permit join, power on): it answers again, in main
     too. Its firmware (1.0.2) doesn't support power-on behaviour (UNSUPPORTED_ATTRIBUTE). If it
     drops out again: replace it with a SONOFF MINI-ZBDIM, as in the dining area (neutral and load
-    fine), swapping the Physical.def hardware lines and keeping the frozen `as unique_id`s.
+    fine), or, since the light hangs on a cable with a male/female plug, a Zigbee plug-in unit
+    between them (a dimmer plug, to keep the dimming); either way swap the Physical.def hardware
+    lines and keep the frozen `as unique_id`s.
