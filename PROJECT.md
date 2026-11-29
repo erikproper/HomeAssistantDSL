@@ -758,11 +758,10 @@ https://dev.netatmo.com/apidocumentation/webhooks
     sensor.social_house_upward_hallway_second_floor_pressure (the Tuya has no pressure) still sits
     in main's registry as unavailable -- the deploy's repair didn't remove it.
 
-65. (Erik, 2026-11-29) Junglinster's kitchen workplace dimmer, the Shenzhen Homa HLC821-Z-SC
-    (0x00124b0019e7af0c, Zigbee2MQTT house/kitchen/workplace/dimmer), has a broken radio: offline,
-    commands time out, it won't pair again (the living room's one failed the same way). Replace it
-    with a SONOFF MINI-ZBDIM, as in the living room's dining area; neutral and load are fine.
-    A swap: pair, rename in Zigbee2MQTT, change the Physical.def hardware lines (keep the frozen
-    `as unique_id`s), add update.update if it offers firmware, set its power-on behaviour to "on"
-    (the light is powered by the Z-Wave relay garage/fuse_box/zwave/058 channel 2, Logical.def
-    "switched by"), then remove the HLC821 from Zigbee2MQTT.
+65. (to observe, Erik, 2026-11-29) Junglinster's kitchen workplace dimmer, the Shenzhen Homa
+    HLC821-Z-SC (0x00124b0019e7af0c, Zigbee2MQTT house/kitchen/workplace/dimmer), had been off the
+    network since perhaps 2025-07 (commands timed out; the living room's one failed similarly).
+    Erik re-paired it on 2026-11-29 (power off, permit join, power on): it answers again, in main
+    too. Its firmware (1.0.2) doesn't support power-on behaviour (UNSUPPORTED_ATTRIBUTE). If it
+    drops out again: replace it with a SONOFF MINI-ZBDIM, as in the dining area (neutral and load
+    fine), swapping the Physical.def hardware lines and keeping the frozen `as unique_id`s.
