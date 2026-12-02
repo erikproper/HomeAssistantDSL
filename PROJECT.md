@@ -2,58 +2,19 @@
 
 ## Purchases
 
-Using an ESP32-CAM variant with an extended ribbon cable (flat cable) is a phenomenal idea. In fact, it completely solves your space restriction and is highly recommended for tight setups.
-By separating the actual camera lens from the main motherboard, you gain three major advantages for your 8 cm gap:
-
-1. You gain back precious distance
-
-Standard ESP32-CAM boards have the lens mounted directly on top of the thick PCB, SD card slot, and components. By using a ribbon cable extension, the camera lens itself is only a few millimeters thick. You can mount the tiny lens completely flat against the underside of your bookshelf, pushing your lens-to-glass distance back out closer to 9.5 cm, which gives the camera a wider, clearer field of view.
-
-2. It permanently solves the reflection problem
-
-If you buy an extension ribbon cable, the bright onboard LED flash stays on the main ESP32 board, while the camera lens moves away.
-• You can mount the main board (with the LED) further back under the shelf to illuminate the meter from a sharp side angle.
-• You can mount the camera lens directly above the meter.
-• Because the light source and the lens are physically separated, the light reflection will bounce off the glass at an angle and never blind the camera lens.
-
-3. Easiest mounting possible
-
-Instead of a bulky 3D-printed bracket hanging down from your shelf, you can literally mount the tiny camera lens using a piece of double-sided foam tape or a tiny, low-profile 3D-printed clip screwed to the wood. The main, bulky ESP32 board can be tucked neatly away out of sight at the back of the bookshelf.
-
-What to buy:
-
-Look for an "OV2640 extension cable" or an "ESP32-CAM with extended camera ribbon". They usually come in lengths of 5 cm, 7 cm, or 10 cm. The 5 cm or 7 cm version is perfect for your shelf setup.
-(Note: You will still need to do the quick counter-clockwise "lens twist" modification mentioned before to adjust the focus to 9 cm, but handling it will be even easier when the lens is disconnected from the main board!)
-Would you like me to find some visual examples or design ideas for how people mount these decoupled ribbon cameras to flat surfaces?
-
-Here is the exact shopping list to build your decoupled AI-on-the-Edge water meter reader using the modular ribbon cable setup.
-All of these components are standard items readily available on Amazon.de.
-
-🛠️ Core Hardware Components
-
-• ESP32-CAM Board with OV2640 Camera + Ribbon Extension Cable:
-	• Search terms: ESP32-CAM OV2640 Verlängerungskabel or ESP32 CAM flexibles flachkabel
-	• What to look for: A kit or bundle that explicitly includes the ESP32-CAM development board and an OV2640 camera sensor attached to a 5cm, 7cm, or 10cm flat ribbon cable.
-• MicroSD Card (16GB or 32GB):
-	• Search terms: MicroSD Karte 32GB SanDisk
-	• What to look for: A standard Class 10 MicroSD card. The AI-on-the-edge system requires an SD card inserted directly into the ESP32-CAM reader slot to store the local neural network config files and image captures.
-
-🔋 Power & Interfacing
-
-• ESP32-CAM MB USB Programmer Base (Highly Recommended):
-	• Search terms: ESP32-CAM-MB Micro USB
-	• What to look for: A tiny adapter board that snaps onto the back of the ESP32-CAM module, adding a micro-USB port. This makes it incredibly easy to plug the unit straight into your computer via USB to flash the firmware, and later provides an easy way to power it.
-• 5V USB Power Supply & Micro-USB Cable:
-	• Search terms: USB Netzteil 5V and Micro USB Kabel
-	• What to look for: A standard phone charger adapter block and a long enough cable to reach from your bookshelf down to the nearest electrical wall socket.
-
-📐 Mounting the Camera Under the Shelf
-
-• Adjustable Ball-Joint Mini Mount:
-	• Search terms: Mini Kugelkopf Halterung or Kamera Wandhalterung klein
-	• What to look for: A small metal or plastic swivel joint that you can screw directly into the wooden bottom of your bookshelf. Alternatively, if you or a friend have a 3D printer, you can print a zero-clearance flat surface lens holder from Printables/Thingiverse.
-Would you like me to find the direct browser flashing link so you can easily install the software onto the ESP32-CAM once the parts arrive from Amazon?
-	 
+1. Optical water meter reader (AI-on-the-edge), checked 2026-12-02. Either:
+   - (preferred) the project's own AI-On-The-Edge-Cam (Prokyber, Czechia; ESP32-S3, 8 MB PSRAM,
+     OV2640 and antenna included, about $36): out of stock at
+     https://e-shop.prokyber.com/product/ai-on-the-edge-cam-esp32-s3-with-poe-sd-camera/ and on
+     Tindie -- ask to be notified; or
+   - parts: an ESP32-CAM (AI-Thinker) with **4 MB PSRAM** (stated on the listing; without it the
+     firmware won't run) plus its ESP32-CAM-MB USB base (Amazon.de, AZ-Delivery, Berrybase; a
+     two-pack gives a spare); an OV2640 on a 75 mm flat cable, 24-pin 0.5 mm, preferably a wide
+     angle (120/160 degree) lens for the ~8-9 cm distance (eBay.de).
+   Plus, either way: a small microSD (2-16 GB, at most 32; FAT32, one MBR partition, 32 KB
+   clusters, not exFAT -- buy two, cards are the usual boot problem), a 5 V supply of at least 1 A
+   with a micro-USB cable long enough for the shelf, and foam tape or a small holder for the
+   camera. Check first that Wi-Fi reaches the meter.
 
 ## Manually (Erik) extend coverage
 
