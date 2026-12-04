@@ -729,3 +729,9 @@ https://dev.netatmo.com/apidocumentation/webhooks
     between them (a dimmer plug, to keep the dimming: the light has a phase-dimmable LED driver,
     so trailing edge, e.g. EcoDim ECO-DIM.06-ZGB, which Zigbee2MQTT supports); either way swap the Physical.def hardware
     lines and keep the frozen `as unique_id`s.
+66. (Erik, 2026-12-04; when the first other ESPHome device comes online, e.g. the front-door LED
+    dashboard) MQTT topic roots name the software that defines the topic layout, one level per
+    device: ESPHome devices under `esphome/<device>`, the optical water meter (AI-on-the-edge, not
+    ESPHome) under its own root, as `zigbee2mqtt/`, `ems-esp/` and `zwave/` already are. Then move
+    Junglinster's smart-meter gateway from `topic_prefix: dsmr` to `esphome/dsmr`: reflash it and
+    change its six `dsmr/...` topics in Physical.def; its unique_ids are frozen, so no registry change.
