@@ -16,6 +16,14 @@
    with a micro-USB cable long enough for the shelf, and foam tape or a small holder for the
    camera. Check first that Wi-Fi reaches the meter.
 
+2. Front-door window/door LED panel (item 67), from Erik's ESP32 discussion of 2026-12-04: an
+   ESP32 DevKit V1 (30-pin); 8 yellow 5 mm LEDs (diffused) with snap-in panel bezels for the lid;
+   8 resistors of 330-470 Ohm (470 gives about 3 mA per LED, enough for a hallway at night); a
+   small project box (about 115 x 90 x 55 mm); a USB-A charger with an open-end USB-A cable (USB-A,
+   not USB-C: a USB-C supply gives no 5 V to bare wires); female-to-male Dupont wires to the lid's
+   LEDs, so the lid opens freely. To mount the board: two 400-point breadboards joined (the DevKit
+   spans one board's full width), or, to stay up for years, a perfboard or screw-terminal breakout.
+
 ## Manually (Erik) extend coverage
 
 0. Music Assistant
@@ -735,3 +743,17 @@ https://dev.netatmo.com/apidocumentation/webhooks
     ESPHome) under its own root, as `zigbee2mqtt/`, `ems-esp/` and `zwave/` already are. Then move
     Junglinster's smart-meter gateway from `topic_prefix: dsmr` to `esphome/dsmr`: reflash it and
     change its six `dsmr/...` topics in Physical.def; its unique_ids are frozen, so no registry change.
+67. (Erik, 2026-12-04; parts in Purchases 2) Front-door LED panel: eight yellow LEDs next to the
+    front door, each lit while its window/door (or group) is open.
+    - Hardware: ESP32 DevKit V1; LEDs on GPIO 23, 22, 21, 19, 18, 17, 16 and 4 (consecutive on one
+      header), each through 470 Ohm to a common GND; 5 V on VIN/GND (disconnect it before plugging
+      in USB to flash).
+    - ESPHome: `topic_prefix: esphome/door_status_panel` (item 66); `discovery: false` (the
+      coordinator does discovery; the discussion's config left ESPHome's own HA discovery on); one
+      `switch: platform: gpio` per LED (the discussion's template switch plus output does the same
+      in two steps), each with a fixed name, since its topics (`.../switch/<name>/command`,
+      `/state`) follow from the name. Commands are published retained, so a rebooted panel picks
+      its state up again.
+    - Open: which windows/doors the eight LEDs stand for, and how the defs declare the panel and
+      drive it (a device whose eight switches rules set from the windoor aggregates, or the
+      coordinator publishing directly).
