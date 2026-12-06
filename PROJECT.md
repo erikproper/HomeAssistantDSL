@@ -757,3 +757,21 @@ https://dev.netatmo.com/apidocumentation/webhooks
     - Open: which windows/doors the eight LEDs stand for, and how the defs declare the panel and
       drive it (a device whose eight switches rules set from the windoor aggregates, or the
       coordinator publishing directly).
+68. (Erik, 2026-12-06; idea) Sidebar links in main to the web UIs on other machines (Zigbee2MQTT,
+    Z-Wave JS UI, Music Assistant), as the add-ons' "Open Web UI" does via Ingress, also remotely.
+    Proposal: a custom integration that proxies any URL through HA behind its own login (e.g.
+    `hass_ingress`, HACS), so nothing more is exposed; the generator writes its configuration from
+    Physical.def's machines and ports. Check first: still maintained; the Z2M and Z-Wave JS UI
+    websockets work through it. Alternative: a public reverse proxy per service with its own login,
+    shown in a "Webpage" dashboard (three more services on the internet; a LAN-only link fails
+    remotely, and https HA blocks an http iframe).
+69. (Erik, 2026-12-06; idea) Bridge the entity domains HA's MQTT integration lacks (media_player
+    first, for Music Assistant's players; also remote, calendar, todo, weather, date/time) from
+    ha2mqtt to main. Proposal: one generic mirror, not one integration per domain -- ha2mqtt
+    publishes state, attributes (JSON, incl. supported_features) and availability; a small custom
+    integration on main recreates the entity in its own domain and sends each service call back as
+    `{service, data}`, which ha2mqtt carries out (hassbridge command routing, generalised to every
+    domain; the generator writes which entities). Snags: Python, kept up with HA releases;
+    entity_picture (album art) points at ha2mqtt, so needs proxying for remote use; services with
+    responses (browse_media, Music Assistant's search) need request/response over MQTT. Not
+    instead: Music Assistant's own integration on main (native integrations stay on ha2mqtt).
