@@ -775,3 +775,9 @@ https://dev.netatmo.com/apidocumentation/webhooks
     entity_picture (album art) points at ha2mqtt, so needs proxying for remote use; services with
     responses (browse_media, Music Assistant's search) need request/response over MQTT. Not
     instead: Music Assistant's own integration on main (native integrations stay on ha2mqtt).
+    Long-term ambition (Erik, 2026-12-06). Considered and set aside: tunnelling Music Assistant's
+    websocket API (port 8095) over MQTT, a relay on each side, so main's own Music Assistant
+    integration gets everything (search, browsing, all actions) at once -- but that puts a native
+    integration on main, gains nothing within a house (main reaches protocols-server-1 directly),
+    and is one tunnel per protocol; only worth it across houses via the cloud broker (e.g. Vienna
+    controlling Junglinster's Music Assistant).
