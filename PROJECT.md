@@ -667,6 +667,10 @@ https://dev.netatmo.com/apidocumentation/webhooks
     fixes in PRs 37, 43, 46, 48, 49, none released yet (0.4.5 is the latest).
     After item 33's code review (Erik): consider helping upstream -- reproduce it from Junglinster's
     log, then test or review one of the proposed PRs, or report what the issues don't yet say.
+    Rechecked 2026-12-08: unchanged on HA 2026.12.0 (crash one second after the 12-03 start). Still
+    no release (0.4.5 of 2025-05 is the latest on PyPI), nothing merged since 2026-06; two more
+    proposed fixes (PRs 51, 52, for the unpadded dh/salt and multi-parameter headers); HA issue
+    191852 still open.
 
 60. (to observe, found 2026-11-15) Junglinster's Envoy stopped answering ha2mqtt's Enphase
     integration on 11-15 from 08:58 to 09:35 local ("Cannot connect to host 192.168.178.23:443"),
@@ -723,9 +727,7 @@ https://dev.netatmo.com/apidocumentation/webhooks
     needs replacing.
 
 64. (2026-11-27) Left from Junglinster's second-floor swap (Aqara multi -> Tuya ZY-ZTH02, done and
-    deployed): remove the old Aqara (0x00158d00033ddfb3) from Zigbee2MQTT; and
-    sensor.social_house_upward_hallway_second_floor_pressure (the Tuya has no pressure) still sits
-    in main's registry as unavailable -- the deploy's repair didn't remove it.
+    deployed): remove the old Aqara (0x00158d00033ddfb3) from Zigbee2MQTT.
 
 65. (to observe, Erik, 2026-11-29) Junglinster's kitchen workplace dimmer, the Shenzhen Homa
     HLC821-Z-SC (0x00124b0019e7af0c, Zigbee2MQTT house/kitchen/workplace/dimmer), had been off the
