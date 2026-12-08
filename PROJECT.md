@@ -670,7 +670,22 @@ https://dev.netatmo.com/apidocumentation/webhooks
     Rechecked 2026-12-08: unchanged on HA 2026.12.0 (crash one second after the 12-03 start). Still
     no release (0.4.5 of 2025-05 is the latest on PyPI), nothing merged since 2026-06; two more
     proposed fixes (PRs 51, 52, for the unpadded dh/salt and multi-parameter headers); HA issue
-    191852 still open.
+    191852 still open. Snapshots are no way round it: HA's Ring camera gives stills only with a Ring
+    Protect subscription, which the doorbell doesn't have ("Ring Protect subscription required
+    for snapshots", test 2026-12-08); the polled sensor.social_entrance_front_door_ring_last_activity
+    does carry each activity's category (motion, ding, on_demand), about 30-60 s late.
+    Alternative (2026-12-08): ring-mqtt on protocols-server-1 (its own `ring/` tree, item 66), on
+    dgreif/ring's ring-client-api (Node.js; maintained, commits 2026-12). Same bug there: 14.3.0
+    pins @eneris/push-receiver 4.3.0, which fails on the new Crypto-Key header ("Public key is not
+    valid for specified curve", issue 1877); 4.4.0 fixes that and is in main and 15.0.0-beta.0
+    (2026-11-12). Possibly worse (issue 1829, one report of 2026-12-07, unverified): even with
+    4.4.0 Ring delivers nothing to the library's registration -- ring.com's browser flow now
+    subscribes through a newer service (cgw notification_settings, cookie + CSRF auth), the library
+    only through the legacy clients_api subscribe. Here Ring still sends (the crash is on decoding
+    a message that arrived), so the push-receiver fix is what's needed. Wait (Erik): for 15.0 and
+    issues 1877/1829 resolved, or an HA release with a firebase-messaging fix; in the end perhaps
+    propose a patch ourselves. Never the private patched builds offered in those issues (they'd
+    run with the Ring login).
 
 60. (to observe, found 2026-11-15) Junglinster's Envoy stopped answering ha2mqtt's Enphase
     integration on 11-15 from 08:58 to 09:35 local ("Cannot connect to host 192.168.178.23:443"),
