@@ -801,6 +801,8 @@ https://dev.netatmo.com/apidocumentation/webhooks
 70. (found 2026-12-11) Junglinster's deploy reload check fails every time (2026-12-03, and twice
     on 12-11): "system_log/list: websocket: close 1006 (abnormal closure): unexpected EOF", so the
     deploy reports "reload reported errors" without having read any. A separate websocket client
-    right afterwards reads system_log/list fine (no reload errors those times). Probably the
-    check's connection is opened before HA's reload and dropped during it: open it after the
-    wait, or reconnect and retry once.
+    right afterwards reads system_log/list fine (no reload errors those times). Cause, from HA's
+    log: "Go-http-client ... Disconnected: No PONG received after 27.5 seconds" -- the check holds
+    its websocket open through the wait without reading, so gorilla never answers HA's heartbeat
+    pings. Fix: open the connection only after the wait, or keep reading (a ping handler) while
+    waiting.
