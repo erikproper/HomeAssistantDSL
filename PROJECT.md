@@ -798,3 +798,9 @@ https://dev.netatmo.com/apidocumentation/webhooks
     integration on main, gains nothing within a house (main reaches protocols-server-1 directly),
     and is one tunnel per protocol; only worth it across houses via the cloud broker (e.g. Vienna
     controlling Junglinster's Music Assistant).
+70. (found 2026-12-11) Junglinster's deploy reload check fails every time (2026-12-03, and twice
+    on 12-11): "system_log/list: websocket: close 1006 (abnormal closure): unexpected EOF", so the
+    deploy reports "reload reported errors" without having read any. A separate websocket client
+    right afterwards reads system_log/list fine (no reload errors those times). Probably the
+    check's connection is opened before HA's reload and dropped during it: open it after the
+    wait, or reconnect and retry once.
