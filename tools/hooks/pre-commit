@@ -1,0 +1,72 @@
+#!/usr/bin/env python3
+"""Refuses a commit that adds a password, token or key; names the place, never the value.
+
+Compares the staged additions with the passwords and tokens in use (the house definitions'
+Settings.def and secrets files, and $HOME/.config/secrets/secrets.config), and with the general
+shapes of tokens and keys. This repository is public. Switched on per clone with
+"git config core.hooksPath tools/hooks"; the file must be executable.
+"""
+import glob
+import os
+import re
+import subprocess
+import sys
+
+HOME = os.path.expanduser("~")
+HOUSES = HOME + "/Nextcloud/Joint/SmartLiving"
+SOURCES = [HOUSES + "/*/Definitions/*.def", HOUSES + "/**/*secrets*", HOME + "/.config/secrets/secrets.config"]
+ASSIGNMENT = re.compile(r"""(?i)(?:password|passwd|token|psk|api_?key|secret)[\w.-]*\}?["']?\s*[:=]?\s*["']?([^"'\s;]{7,})""")
+SHAPES = {
+    "an access token (JWT)": re.compile(r"eyJ[\w-]{15,}\.[\w-]{15,}\.[\w-]{10,}"),
+    "a private key": re.compile(r"-----BEGIN [A-Z ]*PRIVATE KEY-----"),
+    "an API key": re.compile(r"gh[pousr]_\w{30,}|github_pat_\w{30,}|AKIA[0-9A-Z]{16}|AIza[\w-]{35}|sk-ant-[\w-]{20,}"),
+}
+
+
+def known_secrets():
+    """The values in use, from the files that hold them."""
+    values = set()
+    for pattern in SOURCES:
+        for path in glob.glob(pattern, recursive=True):
+            if not os.path.isfile(path) or os.path.getsize(path) > 2_000_000:
+                continue
+            for line in open(path, errors="ignore"):
+                if line.lstrip().startswith("#"):
+                    continue
+                for value in ASSIGNMENT.findall(line):
+                    # A password has a digit or a mark in it; a plain word or a path is none.
+                    if re.search(r"[^A-Za-z_.-]", value) and not re.search(r"[${}<>/(),]", value):
+                        values.add(value)
+    return values
+
+
+def staged_additions():
+    """Each added line, with its file and line number."""
+    diff = subprocess.run(["git", "diff", "--cached", "-U0", "--no-color", "--no-ext-diff"],
+                          capture_output=True, check=True).stdout.decode(errors="ignore")
+    path, number = "", 0
+    for line in diff.split("\n"):
+        if line.startswith("+++ "):
+            path = line[6:]
+        elif line.startswith("@@"):
+            number = int(re.search(r"\+(\d+)", line).group(1))
+        elif line.startswith("+"):
+            yield path, number, line[1:]
+            number += 1
+
+
+def main():
+    secrets = known_secrets()
+    if not secrets:
+        print("pre-commit: no known passwords found on this machine; only general shapes checked", file=sys.stderr)
+    found = []
+    for path, number, text in staged_additions():
+        if any(value in text for value in secrets):
+            found.append(f"{path}:{number}: a password or token that is in use")
+        found += [f"{path}:{number}: {name}" for name, shape in SHAPES.items() if shape.search(text)]
+    if found:
+        print("pre-commit: commit refused, this repository is public:", *found, sep="\n  ", file=sys.stderr)
+    return 1 if found else 0
+
+
+sys.exit(main())

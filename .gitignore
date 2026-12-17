@@ -17,3 +17,19 @@ Old/
 /homeassistant/homeassistant
 /house_event_bus_coordinator/house_event_bus_coordinator
 /mqtt_commandline/mqtt_commandline
+
+# Passwords, tokens and keys: never in this public repository (tools/hooks/pre-commit checks the rest)
+secrets
+secrets.*
+!secrets.go
+Secrets.def
+Settings.def
+*.pem
+*.key
+.env
+.env.*
+
+# Copies of Claude's memory: the live ones sync through Nextcloud, and may hold house details
+claude-notes/memory*/
+
+__pycache__/
