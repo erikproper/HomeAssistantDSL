@@ -818,3 +818,15 @@ https://dev.netatmo.com/apidocumentation/webhooks
     - The integration: stays on main for now, as a deliberate exception -- it only talks to the MA
       server over the network, wherever that runs, and on ha2mqtt main would lose the players until
       item 69's mirror exists.
+72. (Erik, 2026-12-19; pick up in the first week of January 2027) Volvo: the custom integration
+    thomasddn/ha-volvo-cars is archived, as HA now has a built-in "Volvo" integration by the same
+    developer. Found 2026-12-19: Junglinster's ha2mqtt already runs the built-in one (domain volvo,
+    the XC40), and all 33 XC40 entities on main are live; main's registry has no entries of the old
+    one. Left:
+    - Remove the old custom component from main (/config/custom_components/volvo_cars, from
+      2025-08, unconfigured) through HACS/Marketplace, which also ends the "removed from the
+      Marketplace" warning in main's log.
+    - The built-in integration offers about 30 XC40 entities that the definitions don't use yet
+      (suggestions/home_assistant_ha2mqtt.txt, "not recognized": the lights -- brake, daytime
+      running, fog, hazard, high/low beam, position, reverse, registration plate -- and others):
+      decide which to declare, e.g. for a "lights left on" warning.
