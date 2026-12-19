@@ -826,7 +826,7 @@ https://dev.netatmo.com/apidocumentation/webhooks
     - Remove the old custom component from main (/config/custom_components/volvo_cars, from
       2025-08, unconfigured) through HACS/Marketplace, which also ends the "removed from the
       Marketplace" warning in main's log.
-    - The built-in integration offers about 30 XC40 entities that the definitions don't use yet
+    - The built-in integration offers 38 XC40 entities that the definitions don't use yet (29 binary sensors, 5 device trackers, 4 sensors)
       (suggestions/home_assistant_ha2mqtt.txt, "not recognized": the lights -- brake, daytime
       running, fog, hazard, high/low beam, position, reverse, registration plate -- and others):
       decide which to declare, e.g. for a "lights left on" warning.
