@@ -806,3 +806,15 @@ https://dev.netatmo.com/apidocumentation/webhooks
     its websocket open through the wait without reading, so gorilla never answers HA's heartbeat
     pings. Fix: open the connection only after the wait, or keep reading (a ping handler) while
     waiting.
+71. (Erik, 2026-12-19; to decide) Music Assistant: now its server runs on the Green (main, HA OS
+    app, with its Ingress sidebar panel), reading the music from Samba on protocols-server-1, and
+    its HA integration is on main -- an exception to "native integrations on ha2mqtt". Two
+    separate questions:
+    - The server: in a container on protocols-server-1 it reads the files from its own disk and
+      streams straight to the speakers (one network hop less), and relieves the Green, the weakest
+      machine, which also runs main. Against: its load lands on the hub that carries Zigbee,
+      Z-Wave, MQTT and the coordinator; the sidebar panel goes (item 68 brings it back). Measure
+      first how loaded the Green is while MA plays and scans: if it copes easily, the gain is small.
+    - The integration: stays on main for now, as a deliberate exception -- it only talks to the MA
+      server over the network, wherever that runs, and on ha2mqtt main would lose the players until
+      item 69's mirror exists.
